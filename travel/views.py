@@ -12,7 +12,7 @@ DESTINATIONS = [
         "price": "$1,240",
         "nights": "7 nights",
         "rating": "4.9",
-        "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85",
+        "image": "travel/images/bali.jpg",
     },
     {
         "name": "Santorini",
@@ -21,7 +21,7 @@ DESTINATIONS = [
         "price": "$1,680",
         "nights": "5 nights",
         "rating": "4.8",
-        "image": "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1200&q=85",
+        "image": "travel/images/santorini.jpg",
     },
     {
         "name": "Kyoto",
@@ -30,7 +30,7 @@ DESTINATIONS = [
         "price": "$1,420",
         "nights": "6 nights",
         "rating": "4.9",
-        "image": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=85",
+        "image": "travel/images/kyoto.jpg",
     },
 ]
 

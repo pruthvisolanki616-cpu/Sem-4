@@ -1,4 +1,5 @@
 {% extends "travel/base.html" %}
+{% load static %}
 
 {% block content %}
 <main>
@@ -60,7 +61,7 @@
             <article class="destination-card">
                 <div class="card-image">
                     {% if item.image %}
-                        <img src="{{ item.image }}" alt="{{ item.name }}, {{ item.country }}">
+                        <img src="{% if 'http' in item.image %}{{ item.image }}{% else %}{% static item.image %}{% endif %}" alt="{{ item.name }}, {{ item.country }}">
                     {% else %}
                         <img src="{{ item.image }}" alt="{{ item.name }}">
                     {% endif %}

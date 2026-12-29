@@ -1,4 +1,5 @@
 {% extends "travel/base.html" %}
+{% load static %}
 {% block title %}Search results — Roamly{% endblock %}
 {% block content %}
 <main class="search-page">
@@ -10,7 +11,7 @@
             {% for item in results %}
             <article class="destination-card">
                 <div class="card-image">
-                    <img src="{{ item.image }}" alt="{{ item.name }}">
+                    <img src="{% if 'http' in item.image %}{{ item.image }}{% else %}{% static item.image %}{% endif %}" alt="{{ item.name }}">
                     <span class="card-tag">{{ item.tag }}</span>
                 </div>
                 <div class="card-body">
