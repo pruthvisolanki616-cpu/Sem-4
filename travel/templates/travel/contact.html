@@ -1,0 +1,27 @@
+{% extends "travel/base.html" %}
+{% block title %}Contact — Roamly{% endblock %}
+{% block content %}
+<main class="inner-page">
+    <section class="inner-hero contact-hero">
+        <div class="inner-hero-copy"><p class="eyebrow">Talk to a travel specialist</p><h1>Let’s plan something remarkable.</h1></div>
+    </section>
+    <section class="contact-section">
+        <div class="contact-copy">
+            <p class="section-kicker">Get in touch</p>
+            <h2>Tell us what you’re dreaming of.</h2>
+            <p>Share a place, a feeling, or simply a date. We’ll help shape the rest.</p>
+            <div class="contact-details">
+                <p><span>Email</span> hello@roamly.travel</p>
+                <p><span>Hours</span> Monday–Friday, 9:00–18:00</p>
+            </div>
+        </div>
+        <form class="contact-form" method="post">
+            {% csrf_token %}
+            <label><span>Name</span><input type="text" name="name" required></label>
+            <label><span>Email</span><input type="email" name="email" required></label>
+            <label><span>How can we help?</span><textarea name="message" rows="5" required></textarea></label>
+            <button class="auth-submit" type="submit">Send message <span>→</span></button>
+        </form>
+    </section>
+</main>
+{% endblock %}

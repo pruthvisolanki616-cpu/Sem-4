@@ -1,0 +1,33 @@
+{% extends "travel/base.html" %}
+{% load static %}
+{% block title %}About — Roamly{% endblock %}
+{% block content %}
+<main class="inner-page">
+    <section class="inner-hero about-hero">
+        <div class="inner-hero-copy">
+            <p class="eyebrow">The Roamly way</p>
+            <h1>Travel with more feeling.</h1>
+        </div>
+    </section>
+    <section class="story-section">
+        <p class="section-kicker">Our story</p>
+        <div class="story-grid">
+            <h2>We believe the best journeys change how you see the world.</h2>
+            <div>
+                <p>Roamly began with a simple idea: planning a trip should feel as rewarding as taking it. We bring together thoughtful stays, local knowledge, and unhurried experiences to create travel that feels personal.</p>
+                <p>Every escape is shaped around your pace, your interests, and the moments you want to remember.</p>
+            </div>
+        </div>
+    </section>
+    <section class="values-section">
+        <article><span>01</span><h3>People first</h3><p>We support local hosts and create lasting connections with communities.</p></article>
+        <article><span>02</span><h3>Travel thoughtfully</h3><p>We favor slower journeys, considered choices, and lighter footprints.</p></article>
+        <article><span>03</span><h3>Details matter</h3><p>From the first idea to the final transfer, every detail is handled with care.</p></article>
+    </section>
+    <section class="inner-cta">
+        <p class="section-kicker">Ready when you are</p>
+        <h2>Where would you like to go next?</h2>
+        <a class="auth-submit" href="{% url 'destinations' %}">Explore destinations <span>→</span></a>
+    </section>
+</main>
+{% endblock %}

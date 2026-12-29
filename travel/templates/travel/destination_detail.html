@@ -1,0 +1,34 @@
+{% extends "travel/base.html" %}
+{% load static %}
+{% block title %}{{ destination.name }} — Roamly{% endblock %}
+{% block content %}
+<main class="inner-page">
+    <section class="detail-hero" style="background-image: linear-gradient(90deg, rgba(14,48,40,.66), rgba(14,48,40,.05)), url('{% static destination.image %}')">
+        <div class="detail-copy">
+            <p class="eyebrow">{{ destination.tag }} · {{ destination.nights }}</p>
+            <h1>{{ destination.name }}</h1>
+            <p>{{ destination.country }}</p>
+        </div>
+    </section>
+    <section class="detail-content">
+        <div>
+            <p class="section-kicker">The journey</p>
+            <h2>Made for slow discovery.</h2>
+            <p>Discover {{ destination.name }} through its landscapes, flavors, and most memorable local experiences. This thoughtfully paced journey balances iconic moments with room to wander.</p>
+        </div>
+        <aside class="booking-card">
+            <p>From</p>
+            <strong>{{ destination.price }}</strong>
+            <span>per person</span>
+            <form action="{% url 'booking' %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="name" value="{% if user.is_authenticated %}{{ user.username }}{% else %}Website Visitor{% endif %}">
+                <input type="hidden" name="email" value="{% if user.is_authenticated %}{{ user.email|default:'visitor@example.com' }}{% else %}visitor@example.com{% endif %}">
+                <input type="hidden" name="destination" value="{{ destination.name }}">
+                <input type="hidden" name="travelers" value="2">
+                <button class="auth-submit" type="submit">Request this trip <span>→</span></button>
+            </form>
+        </aside>
+    </section>
+</main>
+{% endblock %}

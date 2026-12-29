@@ -103,3 +103,45 @@ def signup(request):
             messages.success(request, "Welcome to Roamly! Your account is ready.")
             return redirect("home")
     return render(request, "travel/signup.html", {"form": form})
+
+
+def about(request):
+    return render(request, "travel/about.html")
+
+
+def destinations(request):
+    items = list(Destination.objects.all())
+    if not items:
+        items = DESTINATIONS
+    return render(request, "travel/destinations.html", {"destinations": items})
+
+
+def destination_detail(request, name):
+    destination = next(
+        (item for item in DESTINATIONS if item["name"].lower() == name.lower()),
+        None,
+    )
+    if destination is None:
+        return redirect("destinations")
+    return render(request, "travel/destination_detail.html", {"destination": destination})
+
+
+def experiences(request):
+    experiences = [
+        {"title": "Island rhythms", "eyebrow": "Slow travel", "image": "travel/images/bali.jpg", "copy": "Wake beside the ocean, share tables with locals, and let each day unfold naturally."},
+        {"title": "Aegean light", "eyebrow": "Coastal escape", "image": "travel/images/santorini.jpg", "copy": "Whitewashed lanes, quiet coves, and golden evenings along the Mediterranean."},
+        {"title": "Sacred Japan", "eyebrow": "Culture & craft", "image": "travel/images/kyoto.jpg", "copy": "Ancient temples, seasonal cuisine, and thoughtful rituals beyond the guidebook."},
+    ]
+    return render(request, "travel/experiences.html", {"experiences": experiences})
+
+
+def contact(request):
+    if request.method == "POST":
+        name = request.POST.get("name", "").strip()
+        email = request.POST.get("email", "").strip()
+        message = request.POST.get("message", "").strip()
+        if name and email and message:
+            messages.success(request, "Thank you. Our travel team will be in touch shortly.")
+            return redirect("contact")
+        messages.error(request, "Please complete your name, email, and message.")
+    return render(request, "travel/contact.html")

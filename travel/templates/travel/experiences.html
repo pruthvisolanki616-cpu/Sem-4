@@ -1,0 +1,23 @@
+{% extends "travel/base.html" %}
+{% load static %}
+{% block title %}Experiences — Roamly{% endblock %}
+{% block content %}
+<main class="inner-page">
+    <section class="inner-hero experiences-hero">
+        <div class="inner-hero-copy"><p class="eyebrow">Beyond the itinerary</p><h1>Moments that stay.</h1></div>
+    </section>
+    <section class="experience-list">
+        {% for experience in experiences %}
+        <article class="experience-row">
+            <img src="{% static experience.image %}" alt="{{ experience.title }}">
+            <div>
+                <p class="section-kicker">{{ experience.eyebrow }}</p>
+                <h2>{{ experience.title }}</h2>
+                <p>{{ experience.copy }}</p>
+                <a href="{% url 'destinations' %}">Discover journeys →</a>
+            </div>
+        </article>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}
