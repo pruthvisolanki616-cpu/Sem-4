@@ -1,0 +1,45 @@
+{% extends "travel/base.html" %}
+{% block title %}Search results — Roamly{% endblock %}
+{% block content %}
+<main class="search-page">
+    <section class="search-results">
+        <p class="section-kicker">Explore your way</p>
+        <h1>{% if destination %}Trips to {{ destination }}{% else %}All destinations{% endif %}</h1>
+        <p class="results-meta">{{ results|length }} curated escape{{ results|length|pluralize }} found · {{ travelers }} traveler{{ travelers|pluralize }}</p>
+        <div class="destination-grid compact">
+            {% for item in results %}
+            <article class="destination-card">
+                <div class="card-image">
+                    <img src="{{ item.image }}" alt="{{ item.name }}">
+                    <span class="card-tag">{{ item.tag }}</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-title-row">
+                        <div><h3>{{ item.name }}</h3><p>{{ item.country }}</p></div>
+                        <span class="rating"><span>★</span> {{ item.rating }}</span>
+                    </div>
+                    <div class="card-footer">
+                        <p><strong>{{ item.price }}</strong> <span>/ person</span></p>
+                        <form action="{% url 'booking' %}" method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="name" value="Website Visitor">
+                            <input type="hidden" name="email" value="visitor@example.com">
+                            <input type="hidden" name="destination" value="{{ item.name }}">
+                            <input type="hidden" name="date" value="{{ date }}">
+                            <input type="hidden" name="travelers" value="{{ travelers }}">
+                            <button class="book-button" type="submit">Request trip</button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+            {% empty %}
+            <div class="no-results">
+                <h2>No exact matches yet</h2>
+                <p>Try Bali, Santorini, or Kyoto.</p>
+                <a href="{% url 'home' %}">Return home</a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+{% endblock %}
