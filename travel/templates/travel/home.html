@@ -45,6 +45,21 @@
         </form>
     </section>
 
+    <section class="trust-strip" aria-label="Roamly benefits">
+        <div class="trust-item">
+            <span class="trust-icon">01</span>
+            <div><strong>Curated escapes</strong><p>Handpicked stays and experiences</p></div>
+        </div>
+        <div class="trust-item">
+            <span class="trust-icon">02</span>
+            <div><strong>Local expertise</strong><p>Authentic guides, real recommendations</p></div>
+        </div>
+        <div class="trust-item">
+            <span class="trust-icon">03</span>
+            <div><strong>Here for you</strong><p>Thoughtful support from start to finish</p></div>
+        </div>
+    </section>
+
     <section class="content-section" id="destinations">
         <div class="section-heading">
             <div>
@@ -87,5 +102,28 @@
             {% endfor %}
         </div>
     </section>
+
+    <section class="experience-section" id="experiences">
+        <div class="experience-image">
+            <img src="{% static 'travel/images/hero-beach.jpg' %}" alt="A peaceful coastal escape">
+        </div>
+        <div class="experience-copy">
+            <p class="section-kicker">Travel differently</p>
+            <h2>More than a holiday.<br>A story to keep.</h2>
+            <p>We pair beautiful places with meaningful moments, creating journeys that feel personal, effortless, and entirely your own.</p>
+            <a class="outline-button" href="#destinations">Explore experiences <span>→</span></a>
+        </div>
+    </section>
 </main>
+
+<footer class="footer" id="about">
+    <a class="brand footer-brand" href="{% url 'home' %}">
+        <span class="brand-mark">
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c-7 0-13 5-14 12 7-2 13 1 14 8 1-7 7-10 14-8-1-7-7-12-14-12Z"/><path d="M20 24c-5 1-8 5-8 10 5-3 10-3 16 0 0-5-3-9-8-10Z"/></svg>
+        </span>
+        <span>Roamly</span>
+    </a>
+    <p>Go well. Remember everything.</p>
+    <p class="footer-copy">© 2026 Roamly Travel</p>
+</footer>
 {% endblock %}
