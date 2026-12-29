@@ -34,6 +34,60 @@ DESTINATIONS = [
         "rating": "4.9",
         "image": "travel/images/kyoto.jpg",
     },
+    {
+        "name": "Maldives",
+        "country": "Indian Ocean",
+        "tag": "Luxury retreat",
+        "price": "$2,180",
+        "nights": "6 nights",
+        "rating": "4.9",
+        "image": "travel/images/maldives.jpg",
+    },
+    {
+        "name": "Cappadocia",
+        "country": "Turkiye",
+        "tag": "Otherworldly",
+        "price": "$980",
+        "nights": "4 nights",
+        "rating": "4.8",
+        "image": "travel/images/cappadocia.jpg",
+    },
+    {
+        "name": "Swiss Alps",
+        "country": "Switzerland",
+        "tag": "Mountain air",
+        "price": "$1,760",
+        "nights": "7 nights",
+        "rating": "4.9",
+        "image": "travel/images/switzerland.jpg",
+    },
+    {
+        "name": "Paris",
+        "country": "France",
+        "tag": "Art & romance",
+        "price": "$1,390",
+        "nights": "5 nights",
+        "rating": "4.7",
+        "image": "travel/images/paris.jpg",
+    },
+    {
+        "name": "Marrakech",
+        "country": "Morocco",
+        "tag": "Design & souks",
+        "price": "$1,050",
+        "nights": "5 nights",
+        "rating": "4.8",
+        "image": "travel/images/marrakech.jpg",
+    },
+    {
+        "name": "Costa Rica",
+        "country": "Central America",
+        "tag": "Wild nature",
+        "price": "$1,320",
+        "nights": "8 nights",
+        "rating": "4.9",
+        "image": "travel/images/costa-rica.jpg",
+    },
 ]
 
 
@@ -117,10 +171,13 @@ def destinations(request):
 
 
 def destination_detail(request, name):
-    destination = next(
-        (item for item in DESTINATIONS if item["name"].lower() == name.lower()),
-        None,
-    )
+    try:
+        destination = Destination.objects.get(name__iexact=name)
+    except Destination.DoesNotExist:
+        destination = next(
+            (item for item in DESTINATIONS if item["name"].lower() == name.lower()),
+            None,
+        )
     if destination is None:
         return redirect("destinations")
     return render(request, "travel/destination_detail.html", {"destination": destination})
