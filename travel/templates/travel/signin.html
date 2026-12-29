@@ -1,0 +1,45 @@
+{% extends "travel/base.html" %}
+{% block title %}Sign in — Roamly{% endblock %}
+{% block content %}
+<main class="auth-page">
+    <section class="auth-layout">
+        <div class="auth-photo" role="img" aria-label="Traveler overlooking a mountain valley">
+            <div class="auth-photo-copy">
+                <p>YOUR NEXT STORY</p>
+                <h1>Somewhere beautiful is waiting.</h1>
+            </div>
+        </div>
+        <div class="auth-panel">
+            <a class="auth-back" href="{% url 'home' %}">← Back to home</a>
+            <div class="auth-form-wrap">
+                <p class="section-kicker">Welcome back</p>
+                <h2>Sign in to Roamly</h2>
+                <p class="auth-subtitle">Continue planning trips that stay with you.</p>
+                <form method="post" class="auth-form">
+                    {% csrf_token %}
+                    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+                    <label>
+                        <span>Username</span>
+                        <input type="text" name="username" value="{{ form.username.value|default:'' }}" autocomplete="username" required autofocus>
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <div class="password-field">
+                            <input type="password" name="password" autocomplete="current-password" required>
+                            <button type="button" class="password-toggle" aria-label="Show password">
+                                <svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                            </button>
+                        </div>
+                    </label>
+                    <div class="form-options">
+                        <label class="remember"><input type="checkbox" name="remember"> <span>Remember me</span></label>
+                        <a href="#">Forgot password?</a>
+                    </div>
+                    <button class="auth-submit" type="submit">Sign in <span>→</span></button>
+                </form>
+                <p class="auth-switch">New to Roamly? <a href="{% url 'signup' %}">Create an account</a></p>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

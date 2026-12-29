@@ -1,0 +1,50 @@
+{% extends "travel/base.html" %}
+{% block title %}Create account — Roamly{% endblock %}
+{% block content %}
+<main class="auth-page">
+    <section class="auth-layout">
+        <div class="auth-photo signup-photo" role="img" aria-label="Traveler at a tropical beach">
+            <div class="auth-photo-copy">
+                <p>DISCOVER MORE</p>
+                <h1>Turn someday into a journey.</h1>
+            </div>
+        </div>
+        <div class="auth-panel">
+            <a class="auth-back" href="{% url 'home' %}">← Back to home</a>
+            <div class="auth-form-wrap">
+                <p class="section-kicker">Join Roamly</p>
+                <h2>Create your account</h2>
+                <p class="auth-subtitle">Save favorites and start planning unforgettable trips.</p>
+                <form method="post" class="auth-form">
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="form-errors">{{ form.non_field_errors }}</div>
+                    {% endif %}
+                    <label>
+                        <span>Username</span>
+                        <input type="text" name="username" value="{{ form.username.value|default:'' }}" autocomplete="username" required autofocus>
+                        {% if form.username.errors %}<small>{{ form.username.errors|striptags }}</small>{% endif %}
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <div class="password-field">
+                            <input type="password" name="password1" autocomplete="new-password" required>
+                            <button type="button" class="password-toggle" aria-label="Show password">
+                                <svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                            </button>
+                        </div>
+                        {% if form.password1.errors %}<small>{{ form.password1.errors|striptags }}</small>{% endif %}
+                    </label>
+                    <label>
+                        <span>Confirm password</span>
+                        <input type="password" name="password2" autocomplete="new-password" required>
+                        {% if form.password2.errors %}<small>{{ form.password2.errors|striptags }}</small>{% endif %}
+                    </label>
+                    <button class="auth-submit" type="submit">Create account <span>→</span></button>
+                </form>
+                <p class="auth-switch">Already have an account? <a href="{% url 'signin' %}">Sign in</a></p>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

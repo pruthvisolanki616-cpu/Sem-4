@@ -1,4 +1,6 @@
 from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.shortcuts import redirect, render
 
 from .models import Booking, Destination
@@ -80,3 +82,24 @@ def booking(request):
         else:
             messages.error(request, "Please complete all required fields.")
     return redirect("home")
+
+
+def signin(request):
+    form = AuthenticationForm(request, data=request.POST or None)
+    if request.method == "POST":
+        if form.is_valid():
+            login(request, form.get_user())
+            return redirect(request.GET.get("next") or "home")
+        messages.error(request, "Please check your username and password.")
+    return render(request, "travel/signin.html", {"form": form})
+
+
+def signup(request):
+    form = UserCreationForm(request.POST or None)
+    if request.method == "POST":
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            messages.success(request, "Welcome to Roamly! Your account is ready.")
+            return redirect("home")
+    return render(request, "travel/signup.html", {"form": form})
